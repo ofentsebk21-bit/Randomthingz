@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UrbanWear</title>
+
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/rockybilly');
+    @import url('https://fonts.cdnfonts.com/css/bilderberg');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Bilderberg', 'Courier New', Courier, monospace;
+    }
+
+    body{
+      background:#070707;
+      color:#f5e2a9;
+      line-height:1.65;
+      min-height:100vh;
+      overflow-x:hidden;
+      font-family:'Bilderberg', 'Helvetica Neue', Arial, sans-serif;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,215,0,0.12), transparent 18%),
+        radial-gradient(circle at 80% 10%, rgba(255,215,0,0.08), transparent 20%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%, rgba(255,255,255,0.05));
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(90deg, rgba(255,215,0,0.06) 1px, transparent 1px),
+                  linear-gradient(180deg, rgba(255,215,0,0.06) 1px, transparent 1px);
+      background-size:80px 80px;
+      opacity:0.35;
+    }
+
+    header{
+      background:linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(20,20,20,0.98) 100%);
+      color:#fbe79d;
+      padding:24px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid rgba(255,215,0,0.25);
+      box-shadow:0 18px 48px rgba(0,0,0,0.45);
+      position:relative;
+      z-index:10;
+    }
+
+    header::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(135deg, rgba(255,255,255,0.08), transparent 30%, transparent 70%, rgba(255,255,255,0.03));
+      mix-blend-mode:screen;
+    }
+
+    header h1{
+      font-size:45px;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:#f9d564;
+      text-shadow:2px 2px 0 rgba(0,0,0,0.4), 4px 4px 0 rgba(255,215,0,0.15);
+      font-family:'Runiga';
+      transform:translateZ(12px) rotateX(1deg);
+      position:relative;
+      z-index:1;
+    }
+
+    nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-top:12px;
+    }
+
+    nav a{
+      color:#f8e7af;
+      text-decoration:none;
+      margin-left:6px;
+      padding:10px 8px;
+      font-size:0.95rem;
+      font-weight:700;
+      position:relative;
+      transition:color 0.25s ease, transform 0.2s ease;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:2px;
+      height:2px;
+      background:linear-gradient(90deg, rgba(255,217,102,0.95), rgba(255,255,255,0.9));
+      transform:scaleX(0);
+      transform-origin:left center;
+      transition:transform 0.25s ease;
+      opacity:0.85;
+    }
+
+    nav a:hover{
+      color:#ffffff;
+      transform:translateY(-1px);
+    }
+
+    nav a:hover::after{
+      transform:scaleX(1);
+    }
+
+    .hero{
+      min-height:72vh;
+      background:linear-gradient(135deg, #0b0b0b 0%, #120f1b 40%, #1c1734 100%);
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:60px 20px;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:8%;
+      left:-20px;
+      width:240px;
+      height:240px;
+      background:rgba(255,215,0,0.08);
+      border:1px solid rgba(255,215,0,0.18);
+      border-radius:50%;
+      box-shadow:0 0 0 6px rgba(255,215,0,0.05);
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      bottom:8%;
+      right:-20px;
+      width:180px;
+      height:180px;
+      background:rgba(255,215,0,0.06);
+      border-radius:50%;
+      box-shadow:0 0 0 10px rgba(255,215,0,0.08);
+    }
+
+    .hero-content{
+      background:rgba(10,10,10,0.95);
+      padding:52px 40px;
+      max-width:760px;
+      border-radius:28px;
+      border:1px solid rgba(255,215,0,0.18);
+      box-shadow:0 24px 70px rgba(0,0,0,0.45);
+      position:relative;
+      z-index:1;
+      transform:translateZ(16px) rotateX(1deg);
+      overflow:hidden;
+    }
+
+    .hero-content::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-20%;
+      width:140%;
+      height:100%;
+      background:linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04) 40%, transparent 60%);
+      pointer-events:none;
+      opacity:0.45;
+      transform:skewX(-18deg);
+    }
+
+    .hero h2{
+      font-size:3.8rem;
+      margin-bottom:18px;
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+      color:#f4d976;
+      line-height:1.02;
+      font-family:'Bilderberg';
+      text-shadow:0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .hero p{
+      font-size:1.15rem;
+      margin:0 auto 30px;
+      max-width:660px;
+      color:#d8c37e;
+      letter-spacing:0.02em;
+    }
+
+    .eyebrow{
+      margin-bottom:18px;
+      font-size:0.95rem;
+      letter-spacing:0.35em;
+      text-transform:uppercase;
+      color:#1f4abb;
+      font-weight:700;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 34px;
+      background:linear-gradient(135deg, #f4d976 0%, #d59f18 100%);
+      color:#101010;
+      text-decoration:none;
+      border-radius:30px;
+      border:2px solid rgba(255,215,0,0.9);
+      text-transform:uppercase;
+      letter-spacing:0.12em;
+      font-weight:800;
+      box-shadow:0 16px 0 rgba(0,0,0,0.28);
+      transition:0.25s, transform 0.25s;
+      transform:translateZ(10px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(45deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%);
+      opacity:0.6;
+      transition:opacity 0.25s;
+    }
+
+    .btn:hover::before{
+      opacity:0.75;
+    }
+
+    .btn:hover{
+      background:linear-gradient(135deg, #ffd85b 0%, #f4c200 100%);
+      border-color:#ffd85b;
+      transform:translateY(-6px) translateZ(18px);
+    }
+
+    .products{
+      position:relative;
+      padding:80px 40px;
+      max-width:1200px;
+      margin:0 auto;
+      border-top:1px solid rgba(255,215,0,0.16);
+      border-bottom:1px solid rgba(255,215,0,0.16);
+    }
+
+    .products::before{
+      content:'';
+      position:absolute;
+      top:-45px;
+      right:-45px;
+      width:140px;
+      height:140px;
+      background:rgba(255,215,0,0.08);
+      border-radius:50%;
+      z-index:0;
+    }
+
+    .products::after{
+      content:'';
+      position:absolute;
+      bottom:-40px;
+      left:-40px;
+      width:180px;
+      height:180px;
+      background:rgba(255,215,0,0.06);
+      border-radius:50%;
+      box-shadow:0 0 0 6px rgba(255,215,0,0.08);
+      z-index:0;
+    }
+
+    .products h2{
+      margin-bottom:36px;
+      font-size:3rem;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:#f4d976;
+      border-bottom:1px dashed rgba(255,215,0,0.35);
+      display:inline-block;
+      padding-bottom:12px;
+      font-family:'Bilderberg', 'Courier New', Courier, monospace;
+      position:relative;
+      z-index:1;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:28px;
+      margin-top:34px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      background:rgba(20,20,20,0.95);
+      border:1px solid rgba(255,215,0,0.18);
+      border-radius:26px;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,0.22);
+      transition:transform 0.3s, box-shadow 0.3s;
+      transform:translateZ(8px);
+      transform-style:preserve-3d;
+      position:relative;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      top:10px;
+      right:10px;
+      width:70px;
+      height:70px;
+      background:rgba(255,215,0,0.08);
+      border-radius:50%;
+      z-index:0;
+    }
+
+    .card::after{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02) 20%, transparent 45%);
+      pointer-events:none;
+      opacity:0.5;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) rotateX(1.2deg) translateZ(18px);
+      box-shadow:0 24px 44px rgba(16,39,79,0.14);
+    }
+
+    .card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      filter:contrast(1.05) saturate(1.05) brightness(0.9) sepia(0.05);
+    }
+
+    .card-content{
+      padding:28px 24px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card h3{
+      margin-bottom:12px;
+      font-size:22px;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:#f4d976;
+      font-family:'Bilderberg', 'Courier New', Courier, monospace;
+    }
+
+    .price{
+      color:#fcd96a;
+      font-size:1.15rem;
+      margin:14px 0 18px;
+      font-weight:900;
+    }
+
+    footer{
+      background:#070707;
+      color:#f5e2a9;
+      text-align:center;
+      padding:28px 20px;
+      margin-top:42px;
+      border-top:1px solid rgba(255,215,0,0.24);
+    }
+
+    @media(max-width:768px){
+      header,
+      .hero-content,
+      .products{
+        padding-left:20px;
+        padding-right:20px;
+      }
+
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      nav{
+        margin-top:16px;
+      }
+
+      .hero h2{
+        font-size:2.6rem;
+      }
+
+      .hero-content{
+        padding:32px 24px;
+      }
+
+      .card img{
+        height:240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Random thingz</h1>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">if not today tomorrow</p>
+      <h2>Timeless Fashion</h2>
+      <p>buying the best from the best</p>
+      <a href="#featured" class="btn">Explore the Collection</a>
+    </div>
+  </section>
+ 
+
+  <!-- Products -->
+  <section class="products" id="featured">
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="">
+        <div class="card-content">
+          <h3>Mushkiiey</h3>
+          <p class="price">R400.00</p>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c" alt="">
+        <div class="card-content">
+          <h3>Bubbles</h3>
+          <p class="price">R250.00</p>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 UrbanWear. All Rights Reserved.</p>
+    <p>Contact: 0662853309</p>
+    <p style="margin-top:8px; color:#e6c769; font-size:0.95rem;">No refunds. All sales are final.</p>
+  </footer>
+
+</body>
+</html>
